@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vino: oklch(0.342 0.124 16.4);
+  --color-vino-oscuro: oklch(0.255 0.09 16.4);
+  --color-rojo: oklch(0.56 0.215 25);
+  --color-tinta: oklch(0.17 0 0);
+  --color-papel: oklch(0.99 0.002 60);
+  --color-niebla: oklch(0.962 0.005 40);
+  --color-foto: oklch(0.875 0.002 60);
+  --color-linea: oklch(0.9 0.006 30);
+  --color-gris: oklch(0.47 0.01 20);
+  --color-natural: oklch(0.86 0.035 85);
+  --color-whatsapp: oklch(0.52 0.13 152);
+
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Big Shoulders Display", "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --animate-subir: subir 0.35s ease-out both;
+  --animate-deslizar: deslizar 0.3s ease-out both;
+  --animate-aparecer: aparecer 0.2s ease-out both;
+}
+
+@keyframes subir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes deslizar { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes flotar { from { transform: rotate(8deg) translateY(0); } to { transform: rotate(12deg) translateY(-6px); } }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 8rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-papel font-sans text-tinta antialiased; }
+  ::selection { background: var(--color-rojo); color: white; }
+  :focus-visible { outline: 2px solid var(--color-rojo); outline-offset: 3px; }
+  img { max-width: 100%; display: block; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .contenedor { @apply mx-auto w-full max-w-7xl px-5 md:px-8; }
+  .eyebrow { @apply text-[11px] font-semibold tracking-[0.22em] text-rojo uppercase; }
+  .titulo { @apply font-display font-extrabold leading-[0.95] tracking-tight uppercase; }
+  .titulo-seccion { @apply font-display text-4xl leading-[0.95] font-extrabold tracking-tight uppercase md:text-6xl; }
+  .punto { @apply text-rojo; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-[background-color,color,transform,box-shadow] duration-200 active:scale-[0.98] disabled:opacity-45 disabled:active:scale-100; }
+  .btn svg { @apply size-4 shrink-0; }
+  .btn-primario { @apply bg-vino text-white hover:bg-vino-oscuro; }
+  .btn-rojo { @apply bg-rojo text-white hover:bg-vino; }
+  .btn-contorno { @apply border border-tinta/15 bg-white text-tinta hover:border-vino hover:text-vino; }
+  .btn-claro { @apply bg-white text-vino hover:bg-niebla; }
+  .btn-whatsapp { @apply bg-whatsapp text-white hover:brightness-110; }
+
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-tinta/12 bg-white px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:border-vino hover:text-vino; }
+  .chip[aria-pressed="true"], .chip[aria-current="page"] { @apply border-vino bg-vino text-white hover:text-white; }
+
+  .campo { @apply w-full rounded-xl border border-tinta/15 bg-white px-4 py-3 text-[15px] outline-none transition-colors placeholder:text-gris/70 focus:border-vino; }
+  .etiqueta-campo { @apply mb-1.5 block text-sm font-semibold; }
+}
+
+.sticker-flotante { animation: flotar 5s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
