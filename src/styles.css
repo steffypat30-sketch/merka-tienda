@@ -165,6 +165,11 @@ details.acordeon[open]::details-content { block-size: auto; }
 ::view-transition-new(*):only-child { animation: vt-entrar 0.45s var(--ease-suave) both; }
 ::view-transition-old(*):only-child { animation: vt-salir 0.25s ease-in both; }
 
+/* Página mostrada dentro del mapa de calor del panel: estática y completa */
+.modo-mapa *, .modo-mapa *::before, .modo-mapa *::after { animation: none !important; transition: none !important; }
+.modo-mapa .revelar { opacity: 1 !important; transform: none !important; }
+.modo-mapa, .modo-mapa body { scroll-behavior: auto; overflow: hidden; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .revelar { opacity: 1 !important; transform: none !important; }

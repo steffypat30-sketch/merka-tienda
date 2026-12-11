@@ -2,6 +2,7 @@ import { CalendarPlus, Clock, MapPin } from "lucide-react";
 import type { Evento } from "../data/eventos";
 import { diaDelMes, diasHasta, fechaLarga, mesCorto } from "../lib/formato";
 import { descargarEvento } from "../lib/ics";
+import { registrar } from "../lib/analitica";
 import { enlaceWhatsApp, mensajeEvento } from "../lib/whatsapp";
 import { IconoWhatsApp } from "./Iconos";
 
@@ -49,7 +50,7 @@ export function EventoCard({ evento, compacto = false }: { evento: Evento; compa
                 <a href={enlaceWhatsApp(mensajeEvento(evento))} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp px-5 py-2.5">
                   <IconoWhatsApp /> Me interesa
                 </a>
-                <button type="button" onClick={() => descargarEvento(evento)} className="btn btn-contorno px-5 py-2.5">
+                <button type="button" onClick={() => { descargarEvento(evento); registrar("guardar_evento", { evento: evento.titulo }); }} className="btn btn-contorno px-5 py-2.5">
                   <CalendarPlus /> Agregar a mi calendario
                 </button>
               </div>

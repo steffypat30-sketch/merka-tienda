@@ -8,15 +8,27 @@ Tienda en línea de **MERKA (Merch & Marketing)**, el merch de la carrera de Mar
 
 | Sección | Dirección | Qué hace |
 |---|---|---|
-| Portada (inicio) | `/` | Portada con foto del campus, secciones, favoritos, eventos, cómo comprar y preguntas frecuentes |
-| Tienda por secciones | `/tienda` | Los 20 productos agrupados por sección: Ropa, Accesorios, Papelería, Hogar y bebidas, Tecnología. Búsqueda y orden por precio |
+| Portada (inicio) | `/` | Portada animada, tarjetas de sección que giran y muestran sus productos, cinta con toda la colección, favoritos, eventos, cómo comprar y preguntas frecuentes |
+| Tienda por secciones | `/tienda` | Los 20 productos por sección, con filtros: secciones, barra de precio con histograma, color, talla, favoritos y últimas unidades; búsqueda, orden y animación al filtrar |
 | Sección filtrada | `/tienda?categoria=ropa` | Solo los productos de una sección |
 | Ficha de producto | `/producto/hoodie-universitario` | Precio, stock, **talla** (S, M, L, XL), color, cantidad, descripción y detalles |
 | Carrito | panel lateral y `/carrito` | Carrito guardado en el navegador. El pedido se envía por WhatsApp con talla, color, total, entrega y forma de pago |
 | Eventos (generados con IA) | `/eventos` | Calendario de eventos MERKA, cuenta regresiva, botón "Me interesa" (WhatsApp) y "Agregar a mi calendario" (.ics) |
 | Blog | `/blog` | Artículos de tendencias de merch con sus fuentes |
+| Panel de analítica | `/analitica` | MERKA Analytics: visitas, embudo de compra, origen, dispositivos, productos más vistos y **mapa de calor de clics** (Píxel MERKA). Modo demo con datos simulados y modo real con los datos de tu navegador |
+| Política de privacidad | `/privacidad` | Basada en la Ley Orgánica de Protección de Datos Personales del Ecuador |
+| Política de cookies | `/cookies` | Tabla de cookies, para qué sirven y cuánto duran |
 
 No se piden ni se guardan datos de tarjeta: el pago se coordina por WhatsApp (transferencia o efectivo al retirar).
+
+## Analítica, píxel y cookies
+
+- **Aviso de cookies** en la primera visita: *Aceptar todo*, *Rechazar* o *Configurar* (necesarias, analítica y marketing). La elección se guarda en la cookie `merka_consent` y se puede cambiar desde el pie de página (*Configurar cookies*).
+- **MERKA Analytics** (`src/lib/analitica.ts`) registra páginas vistas y eventos de compra (`view_item`, `add_to_cart`, `begin_checkout`, filtros, búsquedas, WhatsApp) solo si el visitante acepta la analítica.
+- **Píxel MERKA** registra cada clic con el elemento y su posición, para el mapa de calor, y la campaña de origen (`?utm_source=instagram`), solo si acepta marketing.
+- Todo se guarda en el navegador del visitante (90 días). No se usa Google Analytics ni el píxel de Meta: haría falta crear cuentas reales y los datos saldrían a terceros.
+- Para ver el píxel "disparando" en la defensa: en `/analitica` activa *Ver eventos en la consola* y abre la consola del navegador (F12) mientras navegas la tienda.
+- El panel `/analitica` muestra **datos simulados** en el modo demo (lo indica en cada gráfico) y los **datos reales** del navegador en el modo *Este navegador*.
 
 ## Tecnología
 

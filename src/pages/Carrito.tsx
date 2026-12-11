@@ -6,6 +6,7 @@ import { useCarrito } from "../lib/carrito";
 import { dinero } from "../lib/formato";
 import { enlaceWhatsApp, mensajePedido, type DatosPedido } from "../lib/whatsapp";
 import { usePagina } from "../lib/seo";
+import { registrar } from "../lib/analitica";
 import { ProductoImagen } from "../components/ProductoImagen";
 import { ControlCantidad } from "../components/CarritoPanel";
 import { IconoWhatsApp } from "../components/Iconos";
@@ -34,6 +35,7 @@ export default function Carrito() {
     }
     setError("");
     const limpio = { ...datos, nombre: datos.nombre.trim(), telefono: datos.telefono.trim(), nota: datos.nota.trim() };
+    registrar("begin_checkout", { total, productos: lineas.reduce((n, l) => n + l.linea.cantidad, 0), entrega: limpio.entrega, pago: limpio.pago });
     window.open(enlaceWhatsApp(mensajePedido(lineas, total, limpio)), "_blank", "noopener,noreferrer");
     setEnviado(true);
     window.scrollTo({ top: 0 });

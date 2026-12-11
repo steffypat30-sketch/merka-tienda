@@ -7,6 +7,7 @@ import { ProductoCard } from "../components/ProductoCard";
 import { BarraSecciones, ChipsActivos, HojaFiltros, PanelFiltros, type Cambiar } from "../components/FiltrosTienda";
 import { FILTROS_VACIOS, ORDENES, cuantosActivos, escribirFiltros, filtrar, leerFiltros, ordenar, type Filtros, type Orden } from "../lib/filtros";
 import { usePagina } from "../lib/seo";
+import { registrar } from "../lib/analitica";
 
 type Transicion = { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void> };
 
@@ -54,6 +55,8 @@ export default function Tienda() {
         const p = escribirFiltros(nuevo);
         escrita.current = p.toString();
         setParams(p, { replace: !historial });
+        if (parcial.q !== undefined && nuevo.q.trim()) registrar("busqueda", { termino: nuevo.q.trim().slice(0, 40), resultados: filtrar(nuevo).length });
+        else if (parcial.q === undefined) registrar("filtro_tienda", { filtros: p.toString() || "ninguno", resultados: filtrar(nuevo).length });
       };
       if (historial) escribir();
       else espera.current = window.setTimeout(escribir, 350);

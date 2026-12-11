@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { Check, ChevronRight, CreditCard, MapPin, MessageCircle, Plus, Ruler } from "lucide-react";
 import { buscarProducto, categoriaDe, productos, type Producto } from "../data/productos";
@@ -11,6 +11,7 @@ import { useCarrito } from "../lib/carrito";
 import { dinero } from "../lib/formato";
 import { enlaceWhatsApp } from "../lib/whatsapp";
 import { usePagina } from "../lib/seo";
+import { registrar } from "../lib/analitica";
 import NoEncontrado from "./NoEncontrado";
 
 export default function PaginaProducto() {
@@ -25,6 +26,7 @@ function DetalleProducto({ producto }: { producto: Producto }) {
   usePagina(producto.nombre, `${producto.nombre} MERKA por ${dinero(producto.precio)}. ${producto.descripcionCorta}`);
   const { agregar, abrir } = useCarrito();
   const categoria = categoriaDe(producto.categoria);
+  useEffect(() => registrar("view_item", { sku: producto.sku, producto: producto.nombre, precio: producto.precio, categoria: producto.categoria }), [producto]);
   const tallas = producto.tallas ?? [];
   const [talla, setTalla] = useState<string | undefined>(tallas.length === 1 ? tallas[0] : undefined);
   const [color, setColor] = useState(producto.colores[0]?.nombre);
