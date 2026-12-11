@@ -10,6 +10,7 @@ import Carrito from "./pages/Carrito";
 import Eventos from "./pages/Eventos";
 import Blog from "./pages/Blog";
 import NoEncontrado from "./pages/NoEncontrado";
+import { useRevelar } from "./lib/revelar";
 
 /** Al cambiar de página sube al inicio, o baja a la sección indicada con #. */
 function ManejarScroll() {
@@ -25,6 +26,7 @@ function ManejarScroll() {
 }
 
 function Plantilla() {
+  useRevelar();
   return (
     <>
       <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:shadow">
