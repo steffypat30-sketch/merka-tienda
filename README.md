@@ -2,6 +2,8 @@
 
 Tienda en línea de **MERKA (Merch & Marketing)**, el merch de la carrera de Marketing de la ESPOCH, en Riobamba.
 
+**Link público:** https://merka-tienda.pages.dev (publicado en Cloudflare Pages desde este repositorio; cada `git push` a `main` la vuelve a publicar).
+
 ## Qué tiene la tienda
 
 | Sección | Dirección | Qué hace |
