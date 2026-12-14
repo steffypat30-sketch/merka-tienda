@@ -17,9 +17,14 @@ import { dinero, diaDelMes, mesCorto } from "../lib/formato";
 const MEDIA = {
   cara: "/merky/merky-cara.webp",
   cuerpo: "/merky/merky.webp",
-  reposo: "", // video en bucle (sin sonido)
-  habla: "", // video del saludo con voz y labios sincronizados
+  reposo: "/merky/merky-reposo.mp4", // video en bucle (sin sonido)
+  habla: "/merky/merky-saludo.mp4", // video del saludo con voz y labios sincronizados
+  posterHabla: "/merky/merky-saludo.webp",
 };
+
+/** En los círculos pequeños se muestra la cara: el video (cuerpo entero) se acerca a la cabeza. */
+const CARA_VIDEO = "size-full object-cover [transform:scale(2.2)_translateY(29%)]";
+const CARA_IMAGEN = "size-full object-cover scale-[1.2]";
 
 type Mensaje = { id: number; de: "merky" | "tu"; texto: string; r?: Respuesta };
 
@@ -105,11 +110,18 @@ export function Asistente() {
     sessionStorage.setItem(CLAVE_BURBUJA, "1");
     registrar("chat_abierto", { pagina: location.pathname });
     if (mensajes.length === 0) {
-      decir(SALUDO, !MEDIA.habla);
-      if (MEDIA.habla && !sinMovimiento()) setSaludoVideo(true);
+      const conVideo = !!MEDIA.habla && !sinMovimiento();
+      decir(SALUDO, !conVideo); // sin video, el saludo se escucha con el audio
+      if (conVideo) setSaludoVideo(true);
     }
     setTimeout(() => campo.current?.focus({ preventScroll: true }), 120);
   }, [mensajes.length, decir]);
+
+  const finSaludo = useCallback(() => {
+    setSaludoVideo(false);
+    setHablando(false);
+  }, []);
+  const inicioSaludo = useCallback(() => setHablando(true), []);
 
   const cerrar = useCallback(() => {
     setAbierto(false);
@@ -208,7 +220,7 @@ export function Asistente() {
             {abierto ? (
               <span className="grid size-full place-items-center bg-tinta text-white"><X size={26} /></span>
             ) : (
-              <MediaMerky video={MEDIA.reposo} imagen={MEDIA.cara} className="size-full scale-[1.55] object-cover object-[50%_18%]" />
+              <MediaMerky video={MEDIA.reposo} imagen={MEDIA.cara} claseVideo={CARA_VIDEO} claseImagen={CARA_IMAGEN} />
             )}
           </span>
           {!abierto && <span className="absolute top-0.5 right-0.5 size-3.5 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden="true" />}
@@ -225,7 +237,7 @@ export function Asistente() {
         >
           <header className="relative flex items-center gap-3 bg-gradient-to-r from-vino-oscuro via-vino to-[#8a1b33] px-4 py-3.5 text-white">
             <span className={`relative size-12 shrink-0 overflow-hidden rounded-full bg-[#c9c8cf] ring-2 ring-white/80 ${hablando ? "merky-hablando" : ""}`}>
-              <MediaMerky video={MEDIA.reposo} imagen={MEDIA.cara} className="size-full scale-[1.55] object-cover object-[50%_18%]" />
+              <MediaMerky video={MEDIA.reposo} imagen={MEDIA.cara} claseVideo={CARA_VIDEO} claseImagen={CARA_IMAGEN} />
             </span>
             <div className="min-w-0 flex-1">
               <h2 id="titulo-merky" className="font-display text-lg leading-none font-extrabold tracking-tight uppercase">Merky</h2>
@@ -243,7 +255,7 @@ export function Asistente() {
           </header>
 
           <div ref={lista} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-niebla/70 px-4 py-5" aria-live="polite">
-            <Presentacion videoSaludo={saludoVideo ? MEDIA.habla : ""} sonido={sonido} alTerminar={() => { setSaludoVideo(false); setHablando(false); }} alHablar={() => setHablando(true)} />
+            <Presentacion videoSaludo={saludoVideo ? MEDIA.habla : ""} sonido={sonido} alTerminar={finSaludo} alHablar={inicioSaludo} />
 
             {mensajes.map((m) =>
               m.de === "tu" ? (
@@ -349,9 +361,9 @@ export function Asistente() {
 }
 
 /** Video de Merky si existe (y el visitante no pidió reducir el movimiento); si no, su foto. */
-function MediaMerky({ video, imagen, className }: { video: string; imagen: string; className?: string }) {
-  if (!video || sinMovimiento()) return <img src={imagen} alt="" className={className} />;
-  return <video src={video} poster={imagen} className={className} autoPlay loop muted playsInline preload="metadata" aria-hidden="true" />;
+function MediaMerky({ video, imagen, claseVideo, claseImagen }: { video: string; imagen: string; claseVideo: string; claseImagen: string }) {
+  if (!video || sinMovimiento()) return <img src={imagen} alt="" className={claseImagen} />;
+  return <video src={video} className={claseVideo} autoPlay loop muted playsInline preload="auto" aria-hidden="true" />;
 }
 
 /** Tarjeta grande del inicio del chat: Merky saluda (video con voz) o queda en reposo. */
@@ -362,6 +374,15 @@ function Presentacion({ videoSaludo, sonido, alTerminar, alHablar }: { videoSalu
     if (!v) return;
     v.muted = !sonido;
   }, [sonido]);
+  // Si el navegador no deja reproducir con sonido, Merky saluda en silencio.
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !videoSaludo) return;
+    v.play().catch(() => {
+      v.muted = true;
+      v.play().catch(alTerminar);
+    });
+  }, [videoSaludo, alTerminar]);
   return (
     <div className="mx-auto mb-2 w-44 text-center">
       <div className="relative mx-auto aspect-square w-44 overflow-hidden rounded-[2rem] bg-gradient-to-b from-[#d6d5dc] to-[#bdbcc4] shadow-inner">
@@ -369,9 +390,8 @@ function Presentacion({ videoSaludo, sonido, alTerminar, alHablar }: { videoSalu
           <video
             ref={ref}
             src={videoSaludo}
-            poster={MEDIA.cuerpo}
+            poster={MEDIA.posterHabla}
             className="size-full object-cover"
-            autoPlay
             playsInline
             muted={!sonido}
             onPlay={alHablar}
@@ -380,7 +400,7 @@ function Presentacion({ videoSaludo, sonido, alTerminar, alHablar }: { videoSalu
             aria-label="Merky saluda: ¡Hola! Soy Merky, el asistente de MERKA. ¿En qué puedo ayudarte hoy?"
           />
         ) : (
-          <MediaMerky video={MEDIA.reposo} imagen={MEDIA.cuerpo} className="size-full object-cover" />
+          <MediaMerky video={MEDIA.reposo} imagen={MEDIA.cuerpo} claseVideo="size-full object-cover" claseImagen="size-full object-cover" />
         )}
       </div>
       <p className="mt-2 text-xs font-semibold tracking-wide text-gris">Merky · Asistente MERKA</p>
