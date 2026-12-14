@@ -15,6 +15,7 @@ import { usePixel } from "./lib/analitica";
 import { BannerCookies } from "./components/BannerCookies";
 import { Cookies, Privacidad } from "./pages/Legal";
 import Analitica from "./pages/Analitica";
+import { Asistente } from "./components/Asistente";
 
 /** Al cambiar de página sube al inicio, o baja a la sección indicada con #. */
 function ManejarScroll() {
@@ -48,6 +49,7 @@ function Plantilla() {
       <Footer />
       <CarritoPanel />
       <AvisoCarrito />
+      <Asistente />
       <BannerCookies />
     </>
   );

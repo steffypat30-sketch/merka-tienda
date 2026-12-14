@@ -7,7 +7,7 @@ import { alCambiarEventos, borrarMisDatos, leerEventos } from "../lib/analitica"
 import { enlaceWhatsApp } from "../lib/whatsapp";
 import { usePagina } from "../lib/seo";
 
-const ACTUALIZADO = "11 de diciembre de 2026";
+const ACTUALIZADO = "14 de diciembre de 2026";
 
 function Plantilla({ eyebrow, titulo, Icono, indice, children }: { eyebrow: string; titulo: string; Icono: typeof Cookie; indice: { id: string; texto: string }[]; children: React.ReactNode }) {
   return (
@@ -84,7 +84,8 @@ export function Privacidad() {
         <ul>
           <li><strong>Datos de tu pedido:</strong> nombre, teléfono (opcional), forma de entrega y de pago, y la nota que escribas. Se envían a MERKA por WhatsApp solo cuando tú pulsas “Enviar pedido”. La página no los guarda en ningún servidor.</li>
           <li><strong>Carrito:</strong> los productos, tallas y colores que agregas, guardados en el almacenamiento local de tu dispositivo.</li>
-          <li><strong>Datos de navegación (solo si aceptas la analítica):</strong> páginas vistas, productos vistos y agregados al carrito, filtros y búsquedas, tipo de dispositivo y origen de la visita, asociados a un identificador anónimo y aleatorio.</li>
+          <li><strong>Datos de navegación (solo si aceptas la analítica):</strong> páginas vistas, productos vistos y agregados al carrito, filtros y búsquedas, tipo de dispositivo y origen de la visita, asociados a un identificador anónimo y aleatorio. Se procesan con Google Analytics y con MERKA Analytics.</li>
+          <li><strong>Mensajes al asistente Merky:</strong> se responden dentro de tu navegador y no se envían a ningún servidor. Si aceptas la analítica, solo registramos el tema de la consulta (por ejemplo, «tallas» o «pago»), nunca el texto que escribes.</li>
           <li><strong>Clics (solo si aceptas marketing):</strong> el elemento en el que haces clic y su posición en la página, para construir mapas de calor, y la campaña desde la que llegaste (por ejemplo, Instagram o TikTok).</li>
         </ul>
         <p>No pedimos ni guardamos datos de tarjetas, contraseñas, correo electrónico ni tu ubicación precisa.</p>
@@ -102,7 +103,7 @@ export function Privacidad() {
 
       <Seccion id="base" n={4} titulo="Base legal">
         <ul>
-          <li><strong>Tu consentimiento</strong> para la analítica y el píxel de clics. Lo das en el aviso de cookies y puedes retirarlo en cualquier momento.</li>
+          <li><strong>Tu consentimiento</strong> para la analítica (Google Analytics y MERKA Analytics) y el píxel de clics. Lo das en el aviso de cookies y puedes retirarlo en cualquier momento.</li>
           <li><strong>La gestión de tu pedido</strong>, que tú mismo solicitas, para los datos que nos envías por WhatsApp.</li>
         </ul>
       </Seccion>
@@ -111,14 +112,16 @@ export function Privacidad() {
         <ul>
           <li><strong>WhatsApp (Meta):</strong> es el canal por el que nos envías tu pedido. Al usarlo aplican también sus propias condiciones y política de privacidad.</li>
           <li><strong>Cloudflare:</strong> aloja la página y puede procesar datos técnicos de conexión (como la dirección IP) para entregarla de forma rápida y segura.</li>
+          <li><strong>Google (Google Analytics):</strong> solo si aceptas la analítica, recibe las páginas que ves y los eventos de la tienda para darnos estadísticas. Google usa tu dirección IP para estimar la ciudad o el país y no la guarda. Puede tratar los datos fuera del Ecuador, con las garantías de sus términos de tratamiento de datos. No usamos Google Analytics para publicidad.</li>
         </ul>
-        <p>En esta versión, los datos de analítica y del píxel se guardan solo en tu navegador y no se envían a terceros.</p>
+        <p>Los clics del Píxel MERKA y los mensajes al asistente se quedan en tu navegador y no se envían a terceros.</p>
       </Seccion>
 
       <Seccion id="conservacion" n={6} titulo="Cuánto tiempo los conservamos">
         <ul>
           <li>Conversaciones de pedidos: hasta 12 meses, para atender cambios o reclamos.</li>
-          <li>Datos de analítica y clics: 90 días; después se eliminan automáticamente.</li>
+          <li>Datos de analítica y clics en tu navegador: 90 días; después se eliminan automáticamente.</li>
+          <li>Datos en Google Analytics: 2 meses, el plazo mínimo que ofrece Google para los informes detallados.</li>
           <li>Cookies: el tiempo indicado en la <Link to="/cookies" className="font-semibold text-vino underline">política de cookies</Link>.</li>
         </ul>
       </Seccion>
@@ -195,12 +198,13 @@ export function Cookies() {
             </tbody>
           </table>
         </div>
-        <p>La tienda no carga cookies de terceros. Si abres un enlace a WhatsApp, Instagram o TikTok, esas plataformas aplican sus propias cookies.</p>
+        <p>Las cookies <code>_ga</code> y <code>_ga_1VEF8ENXGJ</code> son de Google Analytics y solo se crean si aceptas la analítica. Si abres un enlace a WhatsApp, Instagram o TikTok, esas plataformas aplican sus propias cookies.</p>
       </Seccion>
 
-      <Seccion id="pixel" n={3} titulo="MERKA Analytics y Píxel MERKA">
+      <Seccion id="pixel" n={3} titulo="Google Analytics, MERKA Analytics y Píxel MERKA">
         <p><strong>MERKA Analytics</strong> cuenta visitas, páginas vistas y eventos de compra (ver un producto, agregarlo al carrito, enviar el pedido). El <strong>Píxel MERKA</strong> registra dónde haces clic para construir mapas de calor y de qué campaña llegaste.</p>
-        <p>Ambos son propios de MERKA: no usan Google Analytics ni el píxel de Meta, funcionan solo con tu permiso y guardan los datos en tu navegador durante 90 días. Puedes ver un ejemplo de lo que miden en el <Link to="/analitica" className="font-semibold text-vino underline">panel de analítica</Link>.</p>
+        <p>Ambos son propios de MERKA, funcionan solo con tu permiso y guardan los datos en tu navegador durante 90 días. Puedes ver un ejemplo de lo que miden en el <Link to="/analitica" className="font-semibold text-vino underline">panel de analítica</Link>.</p>
+        <p>Con el mismo permiso de analítica, las páginas vistas y los eventos de compra se envían también a <strong>Google Analytics 4</strong>, donde el equipo de MERKA ve los informes. Lo configuramos sin señales de publicidad y con las opciones para compartir datos con Google desactivadas. Los clics del píxel no se envían a Google.</p>
       </Seccion>
 
       <Seccion id="gestionar" n={4} titulo="Cómo gestionarlas">

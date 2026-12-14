@@ -35,7 +35,9 @@ export default function Carrito() {
     }
     setError("");
     const limpio = { ...datos, nombre: datos.nombre.trim(), telefono: datos.telefono.trim(), nota: datos.nota.trim() };
-    registrar("begin_checkout", { total, productos: lineas.reduce((n, l) => n + l.linea.cantidad, 0), entrega: limpio.entrega, pago: limpio.pago });
+    registrar("begin_checkout", { total, productos: lineas.reduce((n, l) => n + l.linea.cantidad, 0), entrega: limpio.entrega, pago: limpio.pago }, undefined, {
+      items: lineas.map(({ linea, producto }) => ({ item_id: producto.sku, item_name: producto.nombre, item_category: producto.categoria, price: producto.precio, quantity: linea.cantidad, item_variant: [linea.talla, linea.color].filter(Boolean).join(" / ") || undefined })),
+    });
     window.open(enlaceWhatsApp(mensajePedido(lineas, total, limpio)), "_blank", "noopener,noreferrer");
     setEnviado(true);
     window.scrollTo({ top: 0 });

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import {
-  Activity, ArrowDownRight, ArrowUpRight, Bug, Cookie, Download, Eye, FlaskConical, Flame, Globe2,
+  Activity, ArrowDownRight, ArrowUpRight, BarChart3, Bug, Cookie, Download, ExternalLink, Eye, FlaskConical, Flame, Globe2,
   MousePointerClick, MonitorSmartphone, ShoppingCart, Trash2, Users, Wifi,
 } from "lucide-react";
 import { MapaCalor, type ElementoClicado } from "../components/MapaCalor";
@@ -9,6 +9,7 @@ import { alCambiarEventos, borrarMisDatos, leerEventos, type Evento, type TipoEv
 import { abrirPreferenciasCookies, useConsentimiento } from "../lib/consentimiento";
 import { exportarCSV, resumenReal, resumenSimulado, type Dia, type Fila, type Resumen } from "../lib/resumenAnalitica";
 import { dinero } from "../lib/formato";
+import { enlaceInformesGA, GA_ID } from "../lib/ga";
 import { usePagina } from "../lib/seo";
 
 type Modo = "demo" | "real";
@@ -24,7 +25,8 @@ const PAGINAS_MAPA = [
 const NOMBRE_EVENTO: Record<TipoEvento, string> = {
   page_view: "Vio una página", click: "Clic", view_item: "Vio un producto", add_to_cart: "Agregó al carrito",
   begin_checkout: "Envió pedido por WhatsApp", contacto_whatsapp: "Abrió WhatsApp", filtro_tienda: "Filtró la tienda",
-  busqueda: "Buscó en la tienda", guardar_evento: "Guardó un evento",
+  busqueda: "Buscó en la tienda", guardar_evento: "Guardó un evento", chat_abierto: "Abrió el asistente Merky",
+  chat_mensaje: "Le escribió a Merky",
 };
 
 const entero = (n: number) => n.toLocaleString("es-EC");
@@ -89,6 +91,28 @@ export default function Analitica() {
         </p>
       )}
 
+      {/* Google Analytics */}
+      <section className="mt-4 flex flex-col gap-4 rounded-3xl bg-white p-5 ring-1 ring-linea md:flex-row md:items-center md:justify-between md:p-6" aria-labelledby="titulo-ga">
+        <div className="flex items-start gap-4">
+          <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#f9ab00]/15 text-[#e37400]"><BarChart3 size={24} /></span>
+          <div>
+            <h2 id="titulo-ga" className="flex flex-wrap items-center gap-2 font-semibold">
+              Google Analytics 4 conectado
+              <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${consentimiento?.analitica ? "bg-emerald-100 text-emerald-800" : "bg-niebla text-gris"}`}>
+                {consentimiento?.analitica ? "Enviando desde este navegador" : "En pausa: sin permiso de analítica"}
+              </span>
+            </h2>
+            <p className="mt-1 max-w-2xl text-sm text-gris">
+              ID de medición <code className="rounded bg-niebla px-1.5 py-0.5 text-xs text-tinta">{GA_ID}</code>. Recibe las páginas vistas y los eventos de la tienda:
+              <span className="text-tinta"> view_item, add_to_cart, begin_checkout, search, contacto_whatsapp, chat_mensaje</span> y más. Los clics del píxel se quedan solo aquí.
+            </p>
+          </div>
+        </div>
+        <a href={enlaceInformesGA()} target="_blank" rel="noopener noreferrer" className="btn btn-primario shrink-0">
+          Ver informes en tiempo real <ExternalLink size={16} />
+        </a>
+      </section>
+
       {/* Indicadores */}
       <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         <Indicador Icono={Users} titulo="Visitas" valor={r.sesiones} antes={r.anterior?.sesiones} />
@@ -134,7 +158,7 @@ export default function Analitica() {
       {/* Herramientas */}
       <div className="mt-6 flex flex-wrap items-center gap-2 rounded-3xl bg-niebla p-4">
         <button type="button" role="switch" aria-checked={depurar} onClick={cambiarDepurar} className="btn btn-contorno">
-          <Bug /> {depurar ? "Consola: mostrando eventos" : "Ver eventos en la consola"}
+          <Bug /> {depurar ? "Depuración activa: consola y DebugView" : "Ver eventos en la consola y en DebugView"}
         </button>
         <button type="button" onClick={() => exportarCSV(eventos)} disabled={!eventos.length} className="btn btn-contorno"><Download /> Exportar mis eventos (CSV)</button>
         <button type="button" onClick={borrarMisDatos} disabled={!eventos.length} className="btn btn-contorno"><Trash2 /> Borrar mis datos</button>

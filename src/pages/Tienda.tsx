@@ -179,7 +179,7 @@ export default function Tienda() {
         <button
           type="button"
           onClick={() => setHoja(true)}
-          className="animate-entrar fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full whitespace-nowrap bg-tinta px-5 py-3.5 text-sm font-semibold text-white shadow-2xl lg:hidden"
+          className="animate-entrar fixed bottom-5 left-4 z-40 flex max-w-[calc(100%-6.5rem)] items-center gap-2 overflow-hidden rounded-full whitespace-nowrap bg-tinta px-5 py-3.5 text-sm font-semibold text-white shadow-2xl lg:hidden"
         >
           <SlidersHorizontal size={16} /> Filtros {activos > 0 && <span className="grid size-5 place-items-center rounded-full bg-rojo text-[11px]">{activos}</span>}
           <span className="text-white/50">·</span> {lista.length} productos

@@ -1,18 +1,20 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
 import { borrarCookie, consentimientoActual, escribirCookie, leerCookie, useConsentimiento } from "./consentimiento";
+import { activarGA, desactivarGA, enviarGA } from "./ga";
 
 /**
  * MERKA Analytics + Píxel MERKA (demo de proyecto académico).
  * Registra páginas vistas, eventos de la tienda y clics, SOLO con consentimiento,
- * y los guarda en el almacenamiento local de este navegador (no se envían a
- * ningún servidor). En producción, `enviar()` mandaría cada evento a un
- * endpoint propio con navigator.sendBeacon.
+ * y los guarda en el almacenamiento local de este navegador (panel /analitica).
+ * Con el mismo permiso, cada evento (menos los clics del píxel) se envía
+ * también a Google Analytics 4 (ver ./ga.ts).
  */
 
 export type TipoEvento =
   | "page_view" | "click" | "view_item" | "add_to_cart" | "begin_checkout"
-  | "contacto_whatsapp" | "filtro_tienda" | "busqueda" | "guardar_evento";
+  | "contacto_whatsapp" | "filtro_tienda" | "busqueda" | "guardar_evento"
+  | "chat_abierto" | "chat_mensaje";
 
 export type Evento = {
   t: number;          // fecha (ms)
@@ -110,8 +112,32 @@ function guardar(e: Evento) {
   window.dispatchEvent(new Event(EVENTO_NUEVO));
 }
 
-/** Registra un evento de la tienda (requiere consentimiento de analítica). */
-export function registrar(tipo: TipoEvento, datos?: Evento["datos"], extra?: Partial<Evento>) {
+/** Traduce un evento de la tienda al formato de Google Analytics 4 (eventos recomendados de comercio). */
+function aGoogleAnalytics(tipo: TipoEvento, d: NonNullable<Evento["datos"]>, extra: Record<string, unknown> = {}) {
+  const variante = [d.talla, d.color].filter(Boolean).join(" / ");
+  const items = d.sku
+    ? [{ item_id: d.sku, item_name: d.producto, item_category: d.categoria, price: Number(d.precio), quantity: Number(d.cantidad ?? 1), ...(variante ? { item_variant: variante } : {}) }]
+    : undefined;
+  switch (tipo) {
+    case "click":
+      return; // los clics se quedan en el Píxel MERKA (mapa de calor)
+    case "page_view":
+      return enviarGA("page_view", { page_title: document.title, page_location: location.href, page_path: location.pathname });
+    case "view_item":
+      return enviarGA("view_item", { currency: "USD", value: Number(d.precio), items });
+    case "add_to_cart":
+      return enviarGA("add_to_cart", { currency: "USD", value: Number(d.precio) * Number(d.cantidad ?? 1), items });
+    case "begin_checkout":
+      return enviarGA("begin_checkout", { currency: "USD", value: Number(d.total), entrega: d.entrega, pago: d.pago, ...extra });
+    case "busqueda":
+      return enviarGA("search", { search_term: d.termino, resultados: d.resultados });
+    default:
+      return enviarGA(tipo, { ...d, ...extra });
+  }
+}
+
+/** Registra un evento de la tienda (requiere consentimiento de analítica). `ga` agrega parámetros solo para Google Analytics. */
+export function registrar(tipo: TipoEvento, datos?: Evento["datos"], extra?: Partial<Evento>, ga?: Record<string, unknown>) {
   const c = consentimientoActual();
   if (!c?.analitica || modoMapa()) return;
   if (tipo === "click" && !c.marketing) return;
@@ -125,6 +151,7 @@ export function registrar(tipo: TipoEvento, datos?: Evento["datos"], extra?: Par
     datos,
     ...extra,
   });
+  aGoogleAnalytics(tipo, datos ?? {}, ga);
 }
 
 /** Selector CSS estable para ubicar el elemento clicado (sirve para el mapa de calor). */
@@ -169,6 +196,12 @@ export function usePixel() {
   const { pathname } = useLocation();
   const consentimiento = useConsentimiento();
   const activo = !!consentimiento?.analitica;
+
+  // Google Analytics se carga (o se apaga) según el permiso de analítica. Va antes del page_view.
+  useEffect(() => {
+    if (activo) activarGA();
+    else desactivarGA();
+  }, [activo]);
 
   useEffect(() => {
     // Los efectos de la página (usePagina) corren antes que los de la plantilla: el título ya está actualizado.

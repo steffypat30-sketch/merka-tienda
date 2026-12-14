@@ -18,16 +18,18 @@ Tienda en línea de **MERKA (Merch & Marketing)**, el merch de la carrera de Mar
 | Panel de analítica | `/analitica` | MERKA Analytics: visitas, embudo de compra, origen, dispositivos, productos más vistos y **mapa de calor de clics** (Píxel MERKA). Modo demo con datos simulados y modo real con los datos de tu navegador |
 | Política de privacidad | `/privacidad` | Basada en la Ley Orgánica de Protección de Datos Personales del Ecuador |
 | Política de cookies | `/cookies` | Tabla de cookies, para qué sirven y cuánto duran |
+| Asistente Merky | botón abajo a la derecha, en todas las páginas | Chatbot con la mascota de la carrera: busca productos, dice precios, tallas, colores y stock, agrega al carrito, explica cómo comprar, pagos, entregas y eventos, y pasa a WhatsApp. Animación y voz generadas con ElevenLabs |
 
 No se piden ni se guardan datos de tarjeta: el pago se coordina por WhatsApp (transferencia o efectivo al retirar).
 
 ## Analítica, píxel y cookies
 
 - **Aviso de cookies** en la primera visita: *Aceptar todo*, *Rechazar* o *Configurar* (necesarias, analítica y marketing). La elección se guarda en la cookie `merka_consent` y se puede cambiar desde el pie de página (*Configurar cookies*).
-- **MERKA Analytics** (`src/lib/analitica.ts`) registra páginas vistas y eventos de compra (`view_item`, `add_to_cart`, `begin_checkout`, filtros, búsquedas, WhatsApp) solo si el visitante acepta la analítica.
+- **Google Analytics 4** (`src/lib/ga.ts`, ID `G-1VEF8ENXGJ`, propiedad *MERKA Tienda Online* de la cuenta *MERKA*) recibe las páginas vistas y los eventos de la tienda: `view_item`, `add_to_cart`, `begin_checkout` (con productos, precio y variante), `search`, `filtro_tienda`, `contacto_whatsapp`, `guardar_evento`, `chat_abierto` y `chat_mensaje`. Se carga **solo si el visitante acepta la analítica**, sin señales de publicidad. Los informes están en analytics.google.com › *Informes › Tiempo real*.
+- **MERKA Analytics** (`src/lib/analitica.ts`) registra los mismos eventos en el navegador del visitante para el panel `/analitica`.
 - **Píxel MERKA** registra cada clic con el elemento y su posición, para el mapa de calor, y la campaña de origen (`?utm_source=instagram`), solo si acepta marketing.
-- Todo se guarda en el navegador del visitante (90 días). No se usa Google Analytics ni el píxel de Meta: haría falta crear cuentas reales y los datos saldrían a terceros.
-- Para ver el píxel "disparando" en la defensa: en `/analitica` activa *Ver eventos en la consola* y abre la consola del navegador (F12) mientras navegas la tienda.
+- Los datos de MERKA Analytics y del píxel se guardan en el navegador del visitante (90 días); los clics del píxel no se envían a Google.
+- Para la defensa: en `/analitica` activa *Ver eventos en la consola y en DebugView*. Luego navega la tienda con la consola abierta (F12) y, al mismo tiempo, en Google Analytics abre *Administrar › DebugView* o *Informes › Tiempo real*: cada evento aparece en los dos lados.
 - El panel `/analitica` muestra **datos simulados** en el modo demo (lo indica en cada gráfico) y los **datos reales** del navegador en el modo *Este navegador*.
 
 ## Tecnología

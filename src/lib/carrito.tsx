@@ -76,7 +76,7 @@ export function ProveedorCarrito({ children }: { children: ReactNode }) {
       return [...previas, { clave, sku: producto.sku, cantidad: Math.min(cantidad, producto.stock), talla, color }];
     });
     setAviso(`Agregado: ${producto.nombre}${talla ? ` · talla ${talla}` : ""}`);
-    registrar("add_to_cart", { sku: producto.sku, producto: producto.nombre, precio: producto.precio, cantidad, ...(talla ? { talla } : {}), ...(color ? { color } : {}) });
+    registrar("add_to_cart", { sku: producto.sku, producto: producto.nombre, categoria: producto.categoria, precio: producto.precio, cantidad, ...(talla ? { talla } : {}), ...(color ? { color } : {}) });
   }, []);
 
   const cambiar = useCallback((clave: string, cantidad: number) => {

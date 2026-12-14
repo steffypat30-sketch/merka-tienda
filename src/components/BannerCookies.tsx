@@ -24,7 +24,7 @@ export function BannerCookies() {
             <div>
               <h2 className="titulo text-2xl">¿Nos dejas usar cookies?</h2>
               <p className="mt-2 text-sm leading-relaxed text-gris">
-                Usamos cookies necesarias para que funcione el carrito. Con tu permiso, también usamos <strong className="text-tinta">MERKA Analytics</strong> y el <strong className="text-tinta">Píxel MERKA</strong> para saber qué productos interesan y dónde haces clic, y así mejorar la tienda.{" "}
+                Usamos cookies necesarias para que funcione el carrito. Con tu permiso, también usamos <strong className="text-tinta">Google Analytics</strong>, <strong className="text-tinta">MERKA Analytics</strong> y el <strong className="text-tinta">Píxel MERKA</strong> para saber qué productos interesan y dónde haces clic, y así mejorar la tienda.{" "}
                 <Link to="/cookies" className="font-semibold text-vino underline underline-offset-2">Política de cookies</Link>
               </p>
             </div>
@@ -74,8 +74,8 @@ function PanelPreferencias({ inicial, cerrar }: { inicial: Preferencias; cerrar:
           <Categoria Icono={Lock} titulo="Necesarias" texto="Guardan tu carrito y esta elección. Sin ellas la tienda no funciona, por eso siempre están activas." fija />
           <Categoria
             Icono={BarChart3}
-            titulo="Analítica · MERKA Analytics"
-            texto="Cuenta visitas, páginas vistas y qué productos se ven o se agregan al carrito, con un identificador anónimo."
+            titulo="Analítica · Google Analytics y MERKA Analytics"
+            texto="Cuenta visitas, páginas vistas y qué productos se ven o se agregan al carrito, con un identificador anónimo. Google Analytics es un servicio de Google; lo usamos sin publicidad."
             activo={pref.analitica}
             cambiar={(v) => setPref({ analitica: v, marketing: v ? pref.marketing : false })}
           />

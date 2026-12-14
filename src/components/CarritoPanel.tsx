@@ -113,7 +113,7 @@ export function AvisoCarrito() {
   const { aviso, abrir } = useCarrito();
   if (!aviso) return null;
   return (
-    <div role="status" className="fixed right-4 bottom-4 z-40 flex animate-subir items-center gap-3 rounded-2xl bg-tinta py-3 pr-3 pl-4 text-sm text-white shadow-xl md:right-6 md:bottom-6">
+    <div role="status" className="fixed right-4 bottom-24 z-40 flex animate-subir items-center gap-3 rounded-2xl bg-tinta py-3 pr-3 pl-4 text-sm text-white shadow-xl md:right-6 md:bottom-[7.5rem]">
       <Check size={18} className="text-rojo" />
       <span>{aviso}</span>
       <button type="button" onClick={abrir} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold hover:bg-white/20">Ver carrito</button>
